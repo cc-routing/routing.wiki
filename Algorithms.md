@@ -1,0 +1,249 @@
+# Algorithms
+## Data structures
+### Array
+* n^2 complexity
+
+### Fibonacci heap
+* n*log(n) complexity - 100x faster
+
+### Binomial heap
+## Routing algorithms
+### Dijkstra
+#### Description
+* Base algorithm, optimal
+
+#### Computation
+```
+for each node in G
+node.distance = infinity
+source_node.distance = 0
+while (node N = data_structure.extract_min() != target)
+    for each neighbour T of node N
+        distance = N.distance + <N,T>.length
+        if Distance < T.distance
+            T.distance = Distance
+            T.predecessor = N
+```
+
+### A*
+#### Description
+* Simple heuristic with straight line lower bound
+
+#### Computation
+```
+for each node in G
+    node.estimated_dist = min_dist(node, target)
+    node.distance = node.distance + node.estimated_dist (always)
+… Dijkstra…
+```
+
+### A* landmarks
+#### Description
+* Uses set of landmarks (precomputed nodes with one-to-all and all-to-one results)
+* Computes heuristic function based on them
+
+#### Preprocessing
+```
+for each node_l in L
+    for each node_u in G
+        node_l.distance_to[u] = shortest_distance(l,u)
+        node_l.distance_from[u] = shortest_distance(u,l)
+```
+
+#### Computation
+```
+for each u in G
+u.estimated_dist = max of (max(dist(u,l)-dist(t,l),dist(l,t)-dist(l,u))) of all l
+u.distance = u.distance + u.estimated_dist (always)
+… Dijkstra…
+```
+
+### Arc flags
+#### Description
+* Divides map into certain distinct areas (with overlapping borders)
+* Directs based on those areas
+* Each edge has a flag for a certain area (does it lead there or not?)
+* At the beginning of search, it is pretty straight-forward, usually just one edge leads there
+* As the algorithm gets closer to the area, more edges lead there (to various points of the area) - now comes the Dijkstra to find the minimum of those, simply consider only these edges
+
+#### Preprocessing
+`// foreach arc in area A compute if it leads to area B...Z and write 0 or 1`
+#### Computation
+`// ignore edges with 0 according to the target area, the rest is Dijkstra`
+### Bidirectional Dijkstra
+#### Description
+* Dijkstra from source (regular) and target (reversed)
+#### Preprocessing
+#### Computation
+`Do Dijkstra until a node is closed by both Dijkstras and any other solution would be worse (hold current min as an upper bound)`
+
+### Contraction Hierarchies
+#### Description
+* Prioritizes significant nodes over insignificant
+* Computes over simplified graph via bidirectional Dijkstra algorithm
+
+#### Preprocessing
+##### Contract all nodes until the graph is empty
+* Create ordering counter OC = 1
+* Remove the node, set its order number R (rank) to OC, increment OC
+* Preserve shortest paths (create shortcuts for every shortest path leading through that node)
+    * For every shortcut add information about removed node for later path construction
+
+##### Node ordering
+* Priority queue based on attractivity - the less shortcuts need to be created on removal, the better
+* Edge difference (ED) = S (#shortcuts) - E (#edges)
+    * ED … Priority value
+
+##### Heuristics for ED maintenance
+* Straightforward approach
+    * Recompute after every contraction
+    * n^2
+* Lazy update heuristic
+    * “Update ED on demand”
+    * Compute ED for all the nodes
+    * Before contracting node with the smallest ED and see if it’s still smallest
+    * If not, repeat for the next smallest
+* Neighbours only heuristic
+    * After each contraction recompute only the neighbours of the contracted node
+* Periodic update heuristic
+    * Full recomputation every X rounds
+* **Spatial diversity heuristic** - ALWAYS ADD TO ONE OF THE ABOVE
+    * For each node maintain the number of neighbours, that have already been contracted
+    * Add this number to ED
+
+#### Preprocessing with turn-tables
+* In addition to the text above
+
+##### Contract node
+* Add turntables to the Dijkstra’s (compute with them in mind)
+* Add turntable for each shortcut, which contains an edge, which is in some turntable already
+    * Only for start/end edge, inner edges cannot contain a full turn restriction
+    * Build from bottom-up, this way only the two edges/shortcuts, which is the new shortcut created from, have to be checked (without recursion)
+    * Might have to check all the adjacent edges/shortcuts for the turn restrictions
+
+#### Computation
+* Perform Dijkstra from the source, consider only edges from lower R to higher R
+* Perform Dijkstra from the target with opposite directions, consider only edges from higher R to lower R (or lower to higher on the modified - opposite graph)
+* Select the minimal sum from all the nodes visited by both, that is the shortest path
+
+#### Efficiency
+* When searching for shortcuts, all pairs (from-to) must be examined - perform one-to-all Dijkstra for each FROM, not one-to-one for each pair
+* Compute the Dijkstra only up to the longest possible shortcut from the FROM node instead of a constant distance
+* Initial ED computation can be performed in parallel, and so can be the computation of neighbours divided into sets and performed in parallel
+
+#### Postcomputation
+## Comparison
+
+Algorithm
+Time
+Memory
+Notes
+Dijkstra
+Full search
+Graph, dataStructure
+
+
+A*
+Heuristic search
+Graph, dataStructure, distanceMap
+
+
+Arc flags
+Straight search based on areas, then heuristic search
+Graph, dataStructure, distanceMap, N bits per edge (N=#areas)
+
+
+Bidirectional Dijkstra
+Half search
+Graph, 2x dataStructure
+
+
+Contraction Hierarchies
+Monotone search
+Graph, dataStructure, 2x predecessorMap, 2x distanceMap 
+
+
+
+
+
+
+
+
+
+
+
+## Non-routing algorithms
+### Data structures
+#### K-means clustering
+* Hierarchy clustering structure with constant level and node size etc.
+## Turn restriction representations
+### Expanded graph (Fully blown)
+* Two vertices per directed arc
+* Fully represented turns
+
+### Expanded graph (Arc-based)
+* Only tail vertices of each intersection
+
+### Turn-tables
+* Each intersection is associated with a turntable T
+* T[i][j] represents the cost of turning from the i-th incoming arc into the j-th outgoing arc
+* Shared tables among vertices
+* Possible alternative
+    * Turn tables [nodes][sequences][edges]
+    * For each node (the node before the last node of the sequence), there is an array of sequences, for each sequence, there is an array of edges
+    * The way is forbidden if and only if it matches any sequence
+    * The predecessor array + the outgoing edge match any sequence
+* Note
+    * Algorithms must be modified to allow loops (visiting a node twice or more)
+    * In addition to node as a state representation, also incoming edge is a part of the state (TODO)
+
+## Long-distance routing
+### Segmentation
+* Separate into segments
+* Requires
+    * Loading segment graph into memory
+    * Calculate distances to border nodes
+    * Load adjacent segments
+    * Calculate distances to border nodes in addition to the previously calculated values
+    * Repeat until hitting the target node
+* Infeasible 
+
+### Flash memory-based routing
+* Do not load the graph into memory, load nodes on demand instead
+    * Load the starting nodes and its neighbours, calculate
+    * Repeat until the target is reached
+* Requires small amount of examined nodes
+    * Optimized algorithms (CH, CRP)
+    * The I/O is the bottleneck
+
+#### Database
+* Support for all the other operations (node search, path load, etc.)
+* SQL query per each node
+    * Possible optimization
+    * Measure performance for K-neighbourhood (multiple joins) vs. database access (more I/O)
+        * Eg. load node and its neighbours up distance 100 means fewer loads but more join operations
+        * Eg. load a single node means more loads and fewer joins
+
+#### Binary file
+* Optimized data structure
+* Each block contains certain set of nodes and edges, also an array of adjacent blocks
+    * Array of blocks (4kb per block)
+    * Each block contains list of adjacent blocks (references)
+    * Each block contains list of nodes (references to first edge in the list)
+    * Each block contains list of edges (references to edge structures - internal or external)
+* Topology sorting inside the memory
+* Blocks of a certain size
+    * Requires measuring the optimum
+    * 4KB in the article
+
+### State separation
+* How to separate countries into separated files while preserving routability amongst them?
+
+#### Simple (requires further analysis)
+* Precompute all the data (preprocess) for CH -> shortcuts
+* When downloading a state, add a shortcut if and only if it is tagged only by this state
+* When downloading another state, add also shortcut if it passes only through this state and the states already downloaded
+
+## References
+* https://ad-wiki.informatik.uni-freiburg.de/teaching/EfficientRoutePlanningSS2012 
+
