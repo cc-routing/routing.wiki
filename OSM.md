@@ -107,50 +107,59 @@ Ignore turn restrictions forbidding path to one-ways (ending in the point of res
 5. Filter ways (-> way map)
 6. Add coordinates (-> ways with coordinates)
 7. Map and export coordinates (-> edges with coordinates)
-Turn restrictions
-U-turns
-Determine u-turn, when there are two separate ways in the OSM, yet they are considered as one road
-Tools
-Parsing
-Osmosis
-OSM data parsing tool, reads from various sources (xml, pbf, …), writes to various destinations.
-https://github.com/openstreetmap/osmosis 
-http://wiki.openstreetmap.org/wiki/Osmosis/Tuning 
-http://wiki.openstreetmap.org/wiki/Setting_up_a_local_copy_of_the_OpenStreetMap_database,_kept_up_to_date_with_minutely_diffs 
-http://www.paulnorman.ca/blog/2011/11/loading-a-pgsnapshot-schema-with-a-planet-take-2/ 
-Tunning
-Osmosis.bat - JAVACMD_OPTIONS comment
-Before running: set JAVACMD_OPTIONS=-server -Xmx4g
-Without “”
-Server should be somewhat more efficient
-XmxNUM_OF_GBg
-Run osmosis with option --buffer
-Commands
-Reduce file
-osmosis --read-pbf %inputpbf% --buffer --log-progress --tf accept-relations type=boundary,restriction --tf accept-ways highway=* access=* --tf reject-ways highway=motorway,motorway_link access=no,private,agricultural,forestry,emergency,psv,delivery --tf reject-relations --used-node --write-pbf %outputpbf%
-Osmium
-http://wiki.openstreetmap.org/wiki/Osmium 
-C++ library for fast data parsing
-http://www.floledermann.com/blog/tech/filtering-and-conversion-osm-files-osmium/ 
-OsmConvert
-http://wiki.openstreetmap.org/wiki/Osmconvert
-Supposedly simpler and faster, limited functionality
-Commands
-Analyze file
-osmconvert file.osm.pbf --out-statistics
-Osm2po
-http://osm2po.de/ 
-Is not open-source, just freeware
-Filters nodes and edges based on a thorough configuration file
-Osm2pgsql
-http://www.geofabrik.de/media/2012-09-08-osm2pgsql-performance.pdf
-Mostly for tile generating
-http://learnosm.org/en/osm-data/osm2pgsql/ 
-Analysis
-Tags analysis
-http://overpass-turbo.eu/ 
-Resources
-Area extraction
-http://extract.bbbike.org/ 
-Configuration data
-https://github.com/Project-OSRM/osrm-backend/blob/develop/profiles/car.lua 
+
+### Turn restrictions
+#### U-turns
+* Determine u-turn, when there are two separate ways in the OSM, yet they are considered as one road
+
+## Tools
+### Parsing
+#### Osmosis
+* OSM data parsing tool, reads from various sources (xml, pbf, …), writes to various destinations.
+* https://github.com/openstreetmap/osmosis 
+* http://wiki.openstreetmap.org/wiki/Osmosis/Tuning 
+* http://wiki.openstreetmap.org/wiki/Setting_up_a_local_copy_of_the_OpenStreetMap_database,_kept_up_to_date_with_minutely_diffs 
+* http://www.paulnorman.ca/blog/2011/11/loading-a-pgsnapshot-schema-with-a-planet-take-2/ 
+
+#### Tunning
+* Osmosis.bat - JAVACMD_OPTIONS comment
+* Before running: set JAVACMD_OPTIONS=-server -Xmx4g
+    * Without “”
+    * Server should be somewhat more efficient
+    * XmxNUM_OF_GBg
+* Run osmosis with option --buffer
+
+#### Commands
+##### Reduce file
+`osmosis --read-pbf %inputpbf% --buffer --log-progress --tf accept-relations type=boundary,restriction --tf accept-ways highway=* access=* --tf reject-ways highway=motorway,motorway_link access=no,private,agricultural,forestry,emergency,psv,delivery --tf reject-relations --used-node --write-pbf %outputpbf%`
+
+#### Osmium
+* http://wiki.openstreetmap.org/wiki/Osmium 
+* C++ library for fast data parsing
+* http://www.floledermann.com/blog/tech/filtering-and-conversion-osm-files-osmium/ 
+
+#### OsmConvert
+* http://wiki.openstreetmap.org/wiki/Osmconvert
+* Supposedly simpler and faster, limited functionality
+##### Commands
+###### Analyze file
+`osmconvert file.osm.pbf --out-statistics`
+
+#### Osm2po
+* http://osm2po.de/ 
+* Is not open-source, just freeware
+* Filters nodes and edges based on a thorough configuration file
+
+#### Osm2pgsql
+* http://www.geofabrik.de/media/2012-09-08-osm2pgsql-performance.pdf
+* Mostly for tile generating
+* http://learnosm.org/en/osm-data/osm2pgsql/ 
+
+### Analysis
+#### Tags analysis
+* http://overpass-turbo.eu/ 
+## Resources
+### Area extraction
+* http://extract.bbbike.org/ 
+### Configuration data
+* https://github.com/Project-OSRM/osrm-backend/blob/develop/profiles/car.lua 
