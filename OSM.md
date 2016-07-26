@@ -141,6 +141,7 @@ Ignore turn restrictions forbidding path to one-ways (ending in the point of res
 #### OsmConvert
 * http://wiki.openstreetmap.org/wiki/Osmconvert
 * Supposedly simpler and faster, limited functionality
+
 ##### Commands
 ###### Analyze file
 `osmconvert file.osm.pbf --out-statistics`
@@ -158,8 +159,10 @@ Ignore turn restrictions forbidding path to one-ways (ending in the point of res
 ### Analysis
 #### Tags analysis
 * http://overpass-turbo.eu/ 
+
 ## Resources
 ### Area extraction
 * http://extract.bbbike.org/ 
+
 ### Configuration data
 * https://github.com/Project-OSRM/osrm-backend/blob/develop/profiles/car.lua 
