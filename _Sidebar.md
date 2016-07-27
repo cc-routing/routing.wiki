@@ -1,2 +1,5 @@
-* Test sidebar
-* menu?
+* [OSM](https://github.com/blahami2/routing/wiki/OSM)
+    * [Data format](https://github.com/blahami2/routing/wiki/OSM#data-format)
+    * [Data format](https://github.com/blahami2/routing/wiki/OSM#xml)
+    * [Data format](https://github.com/blahami2/routing/wiki/OSM#pbf)
+* [Algorithms](https://github.com/blahami2/routing/wiki/Algorithms)
