@@ -80,16 +80,20 @@ Ignore turn restrictions forbidding path to one-ways (ending in the point of res
 ### Solutions
 #### Compare, sort and limit
 * Sort all the geometries by distance and select first N
-* `SELECT *`
-`FROM edges e`
-`ORDER BY e.geom <-> point`
-`LIMIT 1`
+
+```sql
+SELECT *
+FROM edges e
+ORDER BY e.geom <-> point
+LIMIT 1
+```
 
 #### Limit area, compare, sort and limit
 * In addition to the previous, first select only geometries in a certain distance from point
 * Adds an issue of how to determine the actual distance
 * Possible solution: gradually increase the distance until a fitting geometry is found (find an optimum start and a multiplier constant)
-* ```sql
+
+```sql
 SELECT *
 FROM edges e
 WHERE ST_DWithin(point, e.geom, DIST_CONSTANT)
@@ -132,7 +136,9 @@ LIMIT 1
 
 #### Commands
 ##### Reduce file
-`osmosis --read-pbf %inputpbf% --buffer --log-progress --tf accept-relations type=boundary,restriction --tf accept-ways highway=* access=* --tf reject-ways highway=motorway,motorway_link access=no,private,agricultural,forestry,emergency,psv,delivery --tf reject-relations --used-node --write-pbf %outputpbf%`
+```dos
+osmosis --read-pbf %inputpbf% --buffer --log-progress --tf accept-relations type=boundary,restriction --tf accept-ways highway=* access=* --tf reject-ways highway=motorway,motorway_link access=no,private,agricultural,forestry,emergency,psv,delivery --tf reject-relations --used-node --write-pbf %outputpbf%
+```
 
 ### Osmium
 * http://wiki.openstreetmap.org/wiki/Osmium 
@@ -145,7 +151,9 @@ LIMIT 1
 
 #### Commands
 ##### Analyze file
-`osmconvert file.osm.pbf --out-statistics`
+```dos
+osmconvert file.osm.pbf --out-statistics
+```
 
 ### Osm2po
 * http://osm2po.de/ 
