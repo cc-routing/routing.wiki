@@ -1,1 +1,15 @@
-Welcome to the Routing wiki!
+#Welcome to the Routing wiki!
+# Table of contents
+* [OSM](https://github.com/blahami2/routing/wiki/OSM)
+    * [Data format](https://github.com/blahami2/routing/wiki/OSM#data-format)
+    * [Common issues](https://github.com/blahami2/routing/wiki/OSM#common-issues)
+    * [Process](https://github.com/blahami2/routing/wiki/OSM#process)
+    * [Tools](https://github.com/blahami2/routing/wiki/OSM#tools)
+    * [Resources](https://github.com/blahami2/routing/wiki/OSM#resources-1)
+* [Algorithms](https://github.com/blahami2/routing/wiki/Algorithms)
+    * [Data structures](https://github.com/blahami2/routing/wiki/Algorithms#data-structures)
+    * [Routing algorithms](https://github.com/blahami2/routing/wiki/Algorithms#routing-algorithms)
+    * [Non-routing algorithms](https://github.com/blahami2/routing/wiki/Algorithms#non-routing-algorithms)
+    * [Turn-restriction representations](https://github.com/blahami2/routing/wiki/Algorithms#turn-restriction-representations)
+    * [Long-distance routing](https://github.com/blahami2/routing/wiki/Algorithms#long-distance-routing)
+    * [References](https://github.com/blahami2/routing/wiki/Algorithms#references)
