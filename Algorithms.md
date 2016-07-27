@@ -176,13 +176,18 @@ Graph, dataStructure, 2x predecessorMap, 2x distanceMap
 ### Data structures
 #### K-means clustering
 * Hierarchy clustering structure with constant level and node size etc.
+
 ## Turn restriction representations
 ### Expanded graph (Fully blown)
 * Two vertices per directed arc
 * Fully represented turns
 
+[[https://github.com/blahami2/routing/blob/images/images/algorithms/expansion.png|alt=full crossroad expansion]]
+
 ### Expanded graph (Arc-based)
 * Only tail vertices of each intersection
+
+[[https://github.com/blahami2/routing/blob/images/images/algorithms/arcbased.png|alt=arc-based crossroad expansion]]
 
 ### Turn-tables
 * Each intersection is associated with a turntable T
@@ -196,6 +201,8 @@ Graph, dataStructure, 2x predecessorMap, 2x distanceMap
 * Note
     * Algorithms must be modified to allow loops (visiting a node twice or more)
     * In addition to node as a state representation, also incoming edge is a part of the state (TODO)
+
+[[https://github.com/blahami2/routing/blob/images/images/algorithms/turntable.png|alt=turn-table crossroad representation]]
 
 ## Long-distance routing
 ### Segmentation
@@ -236,6 +243,8 @@ Graph, dataStructure, 2x predecessorMap, 2x distanceMap
     * Requires measuring the optimum
     * 4KB in the article
 
+[[https://github.com/blahami2/routing/blob/images/images/algorithms/discbased.png|alt=data (block) representation]]
+
 ### State separation
 * How to separate countries into separated files while preserving routability amongst them?
 
@@ -245,5 +254,6 @@ Graph, dataStructure, 2x predecessorMap, 2x distanceMap
 * When downloading another state, add also shortcut if it passes only through this state and the states already downloaded
 
 ## References
-* https://ad-wiki.informatik.uni-freiburg.de/teaching/EfficientRoutePlanningSS2012 
-
+1. https://ad-wiki.informatik.uni-freiburg.de/teaching/EfficientRoutePlanningSS2012 
+1. P. Sanders, D. Schultes, Ch. Vetter. Mobile Route Planning. Universit ̈at Karlsruhe (TH), 76128 Karlsruhe, Germany. http://algo2.iti.kit.edu/schultes/hwy/mobileSubmit2.pdf
+1. D. Delling, A. V. Goldberg, T. Pajor, R. F. Werneck. Customizable Route Planning in Road Networks. Microsoft Researcg Sillicon Valley, Karlsruhe Institute of Technology. 2013. https://www.microsoft.com/en-us/research/wp-content/uploads/2013/01/crp_web_130724.pdf
