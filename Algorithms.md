@@ -1,6 +1,6 @@
 # Data structures
 ## Array
-* n^2 complexity
+* n<sup>2</sup> complexity
 
 ## Fibonacci heap
 * n*log(n) complexity - 100x faster
@@ -96,7 +96,7 @@ u.distance = u.distance + u.estimated_dist (always)
 #### Heuristics for ED maintenance
 * Straightforward approach
     * Recompute after every contraction
-    * n^2
+    * n<sup>2</sup>
 * Lazy update heuristic
     * “Update ED on demand”
     * Compute ED for all the nodes
