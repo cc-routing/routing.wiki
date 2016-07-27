@@ -1,7 +1,6 @@
-# OSM
-## Data format
-### General
-#### Ways
+# Data format
+## General
+### Ways
 Parallel ways may exist
 * key:highway - not all ways are usable, not all highways are usable
 * key:oneway - can be yes/no, 1/0
@@ -9,7 +8,7 @@ Parallel ways may exist
     * Also maxspeed:forward|backward exist
     * Depends on the area (inside/outside of the city, state laws)
 
-##### Inside a city
+#### Inside a city
 * http://wiki.openstreetmap.org/wiki/OSM_tags_for_routing#Is_inside.2Foutside
 * Is_in=*
 * place=*
@@ -17,13 +16,13 @@ Parallel ways may exist
 * Inside an area with landuse=*, when a place=* node exists
 * Nearest place=* is distant less than default of *
 
-##### Speed
+#### Speed
 *  [https://github.com/Project-OSRM/osrm-backend/blob/master/profiles/car.lua ](https://github.com/Project-OSRM/osrm-backend/blob/master/profiles/car.lua )
 
-#### Nodes
+### Nodes
 Only crossroads and attribute change nodes are important, in the future points of interest
 
-#### Relations
+### Relations
 http://wiki.openstreetmap.org/wiki/Relation
 * key:restriction - defines turn restrictions
     * http://wiki.openstreetmap.org/wiki/Relation:restriction 
@@ -73,33 +72,35 @@ Ignore turn restrictions forbidding path to one-ways (ending in the point of res
 
 ## XML
 ## PBF
-## Common Issues
-### Nearest Neighbour Problem
-#### Description
+# Common Issues
+## Nearest Neighbour Problem
+### Description
 * For a given point and geometries find the closest geometry to the point
 * In other words, find the closest edge to the “clicked” coordinates.
-#### Solutions
-##### Compare, sort and limit
+### Solutions
+#### Compare, sort and limit
 * Sort all the geometries by distance and select first N
 * `SELECT *`
 `FROM edges e`
 `ORDER BY e.geom <-> point`
 `LIMIT 1`
 
-##### Limit area, compare, sort and limit
+#### Limit area, compare, sort and limit
 * In addition to the previous, first select only geometries in a certain distance from point
 * Adds an issue of how to determine the actual distance
 * Possible solution: gradually increase the distance until a fitting geometry is found (find an optimum start and a multiplier constant)
-* `SELECT *`
-`FROM edges e`
-`WHERE ST_DWithin(point, e.geom, DIST_CONSTANT)`
-`ORDER BY e.geom <-> point`
-`LIMIT 1`
+* ```sql
+SELECT *
+FROM edges e
+WHERE ST_DWithin(point, e.geom, DIST_CONSTANT)
+ORDER BY e.geom <-> point
+LIMIT 1
+```
 
-#### Resources
+## Resources
 * http://www.bostongis.com/PrinterFriendly.aspx?content_name=postgis_nearest_neighbor 
 
-## Process
+# Process
 1. Filter nodes (-> valid nodes)
 2. Enhance nodes (-> additional node data)
 3. Filter edges (-> valid edges)
@@ -108,13 +109,13 @@ Ignore turn restrictions forbidding path to one-ways (ending in the point of res
 6. Add coordinates (-> ways with coordinates)
 7. Map and export coordinates (-> edges with coordinates)
 
-### Turn restrictions
-#### U-turns
+## Turn restrictions
+### U-turns
 * Determine u-turn, when there are two separate ways in the OSM, yet they are considered as one road
 
-## Tools
-### Parsing
-#### Osmosis
+# Tools
+## Parsing
+### Osmosis
 * OSM data parsing tool, reads from various sources (xml, pbf, …), writes to various destinations.
 * https://github.com/openstreetmap/osmosis 
 * http://wiki.openstreetmap.org/wiki/Osmosis/Tuning 
@@ -133,36 +134,36 @@ Ignore turn restrictions forbidding path to one-ways (ending in the point of res
 ##### Reduce file
 `osmosis --read-pbf %inputpbf% --buffer --log-progress --tf accept-relations type=boundary,restriction --tf accept-ways highway=* access=* --tf reject-ways highway=motorway,motorway_link access=no,private,agricultural,forestry,emergency,psv,delivery --tf reject-relations --used-node --write-pbf %outputpbf%`
 
-#### Osmium
+### Osmium
 * http://wiki.openstreetmap.org/wiki/Osmium 
 * C++ library for fast data parsing
 * http://www.floledermann.com/blog/tech/filtering-and-conversion-osm-files-osmium/ 
 
-#### OsmConvert
+### OsmConvert
 * http://wiki.openstreetmap.org/wiki/Osmconvert
 * Supposedly simpler and faster, limited functionality
 
-##### Commands
-###### Analyze file
+#### Commands
+##### Analyze file
 `osmconvert file.osm.pbf --out-statistics`
 
-#### Osm2po
+### Osm2po
 * http://osm2po.de/ 
 * Is not open-source, just freeware
 * Filters nodes and edges based on a thorough configuration file
 
-#### Osm2pgsql
+### Osm2pgsql
 * http://www.geofabrik.de/media/2012-09-08-osm2pgsql-performance.pdf
 * Mostly for tile generating
 * http://learnosm.org/en/osm-data/osm2pgsql/ 
 
-### Analysis
-#### Tags analysis
+## Analysis
+### Tags analysis
 * http://overpass-turbo.eu/ 
 
-## Resources
-### Area extraction
+# Resources
+## Area extraction
 * http://extract.bbbike.org/ 
 
-### Configuration data
+## Configuration data
 * https://github.com/Project-OSRM/osrm-backend/blob/develop/profiles/car.lua 
