@@ -133,43 +133,13 @@ u.distance = u.distance + u.estimated_dist (always)
 ### Postcomputation
 ## Comparison
 
-Algorithm
-Time
-Memory
-Notes
-Dijkstra
-Full search
-Graph, dataStructure
-
-
-A*
-Heuristic search
-Graph, dataStructure, distanceMap
-
-
-Arc flags
-Straight search based on areas, then heuristic search
-Graph, dataStructure, distanceMap, N bits per edge (N=#areas)
-
-
-Bidirectional Dijkstra
-Half search
-Graph, 2x dataStructure
-
-
-Contraction Hierarchies
-Monotone search
-Graph, dataStructure, 2x predecessorMap, 2x distanceMap 
-
-
-
-
-
-
-
-
-
-
+| Algorithm               | Time                                    | Memory                                               | Notes |
+|-------------------------|-----------------------------------------|------------------------------------------------------|-------|
+| Dijkstra                | full search                             | graph, queue                                         |       |
+| A*                      | full search with heuristic              | graph, queue, distances                              |       |
+| Arc-flags               | straight search based on areas, then A* | graph, queue, distances, N bit per edge (N = #areas) |       |
+| Bidirectional Dijkstra  | half search                             | graph, 2x queue                                      |       |
+| Contraction Hierarchies | monotone search                         | graph, 2x queue, 2x distances                        |       |
 
 # Non-routing algorithms
 ## Data structures
