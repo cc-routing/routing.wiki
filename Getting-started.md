@@ -4,6 +4,7 @@
 * [OSM data](http://extract.bbbike.org/)
 * [PostgreSQL](https://www.postgresql.org/download/)
 * [PostGIS](http://postgis.net/install/)
+* [osmosis](http://wiki.openstreetmap.org/wiki/Osmosis)
 * [SQLite](https://www.sqlite.org/download.html) 
 * [SpatiaLite](http://www.gaia-gis.it/gaia-sins/)
 * [SQL scripts](https://github.com/blahami2/routing-sql)
