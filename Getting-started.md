@@ -13,3 +13,5 @@
 _For detailed installation tutorials, see [tutorials](https://github.com/blahami2/routing/wiki/Tutorials)_
 
 # Process
+## Installation
+1. Install the PostgreSQL
