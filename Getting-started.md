@@ -14,5 +14,11 @@
 _For detailed installation tutorials, see [tutorials](https://github.com/blahami2/routing/wiki/Tutorials)_
 
 # Process
-## Installation
-1. Install the PostgreSQL
+## Map data
+1. Download the map file [here](http://extract.bbbike.org/)
+1. Install the PostgreSQL database with the PostGIS extension
+1. Edit `runner.bat` script, change to actual data (line #6 to #14), edit for bash if necessary
+1. Run `runner.bat` and await completion
+1. In the `RoutingParser`, edit `postgresql.properties` and `spatialite.properties` as necessary
+1. Run the `parse_to_sqlite.bat` script or its bash equivalent and await completion
+1. The newly created sqlite file is now filled with the routing data
