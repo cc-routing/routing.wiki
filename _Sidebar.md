@@ -11,3 +11,7 @@
     * [Turn-restriction representations](https://github.com/blahami2/routing/wiki/Algorithms#turn-restriction-representations)
     * [Long-distance routing](https://github.com/blahami2/routing/wiki/Algorithms#long-distance-routing)
     * [References](https://github.com/blahami2/routing/wiki/Algorithms#references)
+* [Geography](https://github.com/blahami2/routing/wiki/Geography)
+    * [Distance](https://github.com/blahami2/routing/wiki/Geography#distance)
+    * [GPS](https://github.com/blahami2/routing/wiki/Geography#gps)
+    * [References](https://github.com/blahami2/routing/wiki/Geography#references)
