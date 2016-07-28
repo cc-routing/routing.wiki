@@ -6,3 +6,8 @@
 * [PostGIS](http://postgis.net/install/)
 * [SQLite](https://www.sqlite.org/download.html) 
 * [SpatiaLite](http://www.gaia-gis.it/gaia-sins/)
+* 
+
+_For detailed installation tutorials, see [tutorials](https://github.com/blahami2/routing/wiki/Tutorials)_
+
+# Process
