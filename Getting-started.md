@@ -8,8 +8,7 @@
 * [SpatiaLite](http://www.gaia-gis.it/gaia-sins/)
 * [SQL scripts](https://github.com/blahami2/routing-sql)
 * [SQLite parser](https://github.com/blahami2/routing-parser)
-* [Command line interface](https://github.com/blahami2/routing-cmd)
-* or [web interface](https://github.com/blahami2/routing-web)
+* [Command line interface](https://github.com/blahami2/routing-cmd) or [web interface](https://github.com/blahami2/routing-web)
 
 _For detailed installation tutorials, see [tutorials](https://github.com/blahami2/routing/wiki/Tutorials)_
 
