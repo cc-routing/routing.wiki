@@ -72,6 +72,7 @@ u.distance = u.distance + u.estimated_dist (always)
 ## Bidirectional Dijkstra
 ### Description
 * Dijkstra from source (regular) and target (reversed)
+
 ### Preprocessing
 ### Computation
 `Do Dijkstra until a node is closed by both Dijkstras and any other solution would be worse (hold current min as an upper bound)`
