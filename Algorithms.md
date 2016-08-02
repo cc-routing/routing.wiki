@@ -112,6 +112,14 @@ u.distance = u.distance + u.estimated_dist (always)
 
 ### Preprocessing with turn-tables
 * In addition to the text above
+* Very inefficient, memory and time consuming
+    * CH is not easily suitable for turn-tables representation of turn-restrictions
+
+#### Precompute loops
+* For each turn-restriction find the shortest path from the incoming edge to the outgoing (restricted) edge with the turn-restrictions in mind
+* Create a shorcut for this path (recursively join every 2 edges)
+* **Must be performed before the actual preprocessing begins!**
+* A lot more shortcuts get created
 
 #### Contract node
 * Add turntables to the Dijkstra’s (compute with them in mind)
@@ -119,6 +127,12 @@ u.distance = u.distance + u.estimated_dist (always)
     * Only for start/end edge, inner edges cannot contain a full turn restriction
     * Build from bottom-up, this way only the two edges/shortcuts, which is the new shortcut created from, have to be checked (without recursion)
     * Might have to check all the adjacent edges/shortcuts for the turn restrictions
+
+#### Query
+* Do not allow u-turns
+    * forbidden by the algorithm itself (otherwise it would create extreme amount of shortcuts)
+    * incoming edge must be checked against the outgoing edge, if they are not identical (only opposite)
+    * watch out for shortcuts
 
 ### Computation
 * Perform Dijkstra from the source, consider only edges from lower R to higher R
