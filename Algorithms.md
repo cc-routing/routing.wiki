@@ -3,7 +3,7 @@
 * n<sup>2</sup> complexity
 
 ## Fibonacci heap
-* n*log(n) complexity - 100x faster
+* n*log(n) complexity (100x faster for simple Prague query)
 
 ## Binomial heap
 # Routing algorithms
