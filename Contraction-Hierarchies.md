@@ -7,7 +7,7 @@
     * Turn-tables representation
         * Should me more memory-efficient
         * Require multiple modifications
-        * CH is not suited well for turn-tables, we will discuss it later
+        * CH is not suited well for turn-tables, we will discuss it later [here](https://github.com/blahami2/routing/wiki/Contraction-Hierarchies#turn-tables)
 * The following text focuses on describing the implementation procedure and all the related issues
 
 # Preprocessing
