@@ -8,7 +8,7 @@
         * Should me more memory-efficient
         * Require multiple modifications
         * CH is not suited well for turn-tables, we will discuss it later
-* The following text focuses on implementation procedure
+* The following text focuses on describing the implementation procedure and all the related issues
 
 # References
 * R. Geisberger, P. Sanders, D. Schultes, D. Delling. Contraction Hierarchies: Faster and Simpler
