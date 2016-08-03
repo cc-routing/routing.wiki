@@ -230,6 +230,10 @@ Node addLast(Route route, Node node, Edge edge){
 ```
 
 # Turn-tables
+## Preprocessing
+### Loops
+#### Issue description
+#### Possible solution
 
 # References
 * R. Geisberger, P. Sanders, D. Schultes, D. Delling. Contraction Hierarchies: Faster and Simpler
