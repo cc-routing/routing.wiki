@@ -142,42 +142,93 @@ void contractNode(Node node){
 * Routes only to nodes with ranks higher than the current rank, which extremely limits the searched space
 * Note: consider shortcut as a regular valid edge, the difference is important only during the route unpacking
 
+## Modified bidirectional Dijkstra
+1. Run Dijkstra from source and target (in opposite direction)
+    * source
 ```java
 while(running){
-  if(fromQueue.notEmpty()){
-    Node node = fromQueue.extractMin();
-    if(n.distance > getUpperBound(){
+  if(sourceQueue.notEmpty()){
+    Node node = sourceQueue.extractMin();
+    setSourceClosed(node, node.distance);
+    if(node.distance > getUpperBound(){
       queue.clear();
     } else 
-      if(toClosed(node) && node + toDistance(node) < getUpperBound()){
-        setUpperBound(node + toDistance(node));
+      if(isTargetClosed(node) && node + targetDistance(node) < getUpperBound()){
+        setUpperBound(node + targetDistance(node));
       }
       for(Node neighbor : getNeighbors(n)){ // outgoing edges
         if(node.distance + getDistanceFromTo(node, neighbor) < neighbor.distance && node.rank < neighbor.rank){
           neighbor.distance = node.distance + getDistanceFromTo(node, neighbor);
-          fromQueue.update(neighbor, neighbor.distance);  
+          neighbor.predecessor = getEdgeFromTo(node, neighbor);
+          sourceQueue.update(neighbor, neighbor.distance);  
         }
       }
     }
   }
-  if(toQueue.notEmpty()){
-    Node node = toQueue.extractMin();
-    if(n.distance > getUpperBound(){
+  if(targetQueue.notEmpty()){
+    Node node = targetQueue.extractMin();
+    setTargetClosed(node, node.distance);
+    if(node.distance > getUpperBound(){
       queue.clear();
     } else 
-      if(fromClosed(node) && node + fromDistance(node) < getUpperBound()){
-        setUpperBound(node + fromDistance(node));
+      if(isSourceClosed(node) && node + sourceDistance(node) < getUpperBound()){
+        setUpperBound(node + sourceDistance(node));
       }
       for(Node neighbor : getNeighbors(n)){ // incoming edges
         if(node.distance + getDistanceFromTo(neighbor, node) < neighbor.distance && node.rank < neighbor.rank){ // caution, opposite!
           neighbor.distance = node.distance + getDistanceFromTo(neighbor, node);
-          fromQueue.update(neighbor, neighbor.distance);  
+          neighbor.predecessor = getEdgeFromTo(neighbor, node);
+          targetQueue.update(neighbor, neighbor.distance);  
         }
       }
     }
   }
 }
 ```
+
+## Route unpacking
+```java
+LinkedList<Edge> route;
+Node node = finalNode;
+while(isValidPredecessor(predecessor = getSourcePredecessor(node))){
+  node = addFirst(route, node, predecessor);
+}
+node = finalNode;
+while(isValidPredecessor(predecessor = getTargetPredecessor(node))){
+  node = addLast(route, node, predecessor);
+}
+```
+
+### Unpacking methods
+* Note: Considers shortcut representation by two edges: first and second, while any of these edges can be another shortcut
+
+```java
+Node addFirst(Route route, Node node, Edge edge){
+  if(isShortcut(edge)){
+    addFirst(route, node, getSecondEdge(edge));
+    addFirst(route, node, getFirstEdge(edge));
+    return getSource(edge)
+  } else {
+    route.addFirst(edge);
+    return getSource(edge);
+  }
+}
+```
+
+
+```java
+Node addLast(Route route, Node node, Edge edge){
+  if(isShortcut(edge)){
+    addLast(route, node, getFirstEdge(edge));
+    addLast(route, node, getSecondEdge(edge));
+    return getTarget(edge)
+  } else {
+    route.addLast(edge);
+    return getTarget(edge);
+  }
+}
+```
+
 
 # References
 * R. Geisberger, P. Sanders, D. Schultes, D. Delling. Contraction Hierarchies: Faster and Simpler
