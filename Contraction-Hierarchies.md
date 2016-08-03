@@ -57,6 +57,7 @@ int calculateShortcuts(Node node){
       for(Node nb : getNeighbors(n)){
         if(n.distance + getDistanceFromTo(n, nb) < nb.distance){
           nb.distance = n.distance + getDistanceFromTo(n, nb);
+          queue.update(nb, nb.distance);  
         }
       }
     }
@@ -101,12 +102,6 @@ while(queue.notEmpty()){
   1. Create new shortcut where the original distance is smaller
 1. Count created shortcuts
 
-### Further optimizations
-#### Spatial diversity heuristic
-* Maintain the number of contracted neighbors for each node
-* Add this number to ED (in relation to priority queue)
-    * This should help in minimizing the amount of shortcuts (logarithmic instead of linear) in some extreme cases
-
 ```java
 void contractNode(Node node){
   List<Node> neighbors = getNeighbors(node);
@@ -122,6 +117,7 @@ void contractNode(Node node){
       for(Node nb : getNeighbors(n)){
         if(n.distance + getDistanceFromTo(n, nb) < nb.distance){
           nb.distance = n.distance + getDistanceFromTo(n, nb);
+          queue.update(nb, nb.distance);  
         }
       }
     }
@@ -129,6 +125,54 @@ void contractNode(Node node){
       NeighborPair neighborPair = new NeighborPair(neighbor, n);
       if(n.distance > neighborPairDistances.get(neighborPair)){
         addShortcut(neigborPair);
+      }
+    }
+  }
+}
+```
+
+### Further optimizations
+#### Spatial diversity heuristic
+* Maintain the number of contracted neighbors for each node
+* Add this number to ED (in relation to priority queue)
+    * This should help in minimizing the amount of shortcuts (logarithmic instead of linear) in some extreme cases
+
+# Query
+* Query uses [bidirectional Dijkstra](https://github.com/blahami2/routing/wiki/Algorithms#bidirectional-dijkstra)
+* Routes only to nodes with ranks higher than the current rank, which extremely limits the searched space
+* Note: consider shortcut as a regular valid edge, the difference is important only during the route unpacking
+
+```java
+while(running){
+  if(fromQueue.notEmpty()){
+    Node node = fromQueue.extractMin();
+    if(n.distance > getUpperBound(){
+      queue.clear();
+    } else 
+      if(toClosed(node) && node + toDistance(node) < getUpperBound()){
+        setUpperBound(node + toDistance(node));
+      }
+      for(Node neighbor : getNeighbors(n)){ // outgoing edges
+        if(node.distance + getDistanceFromTo(node, neighbor) < neighbor.distance && node.rank < neighbor.rank){
+          neighbor.distance = node.distance + getDistanceFromTo(node, neighbor);
+          fromQueue.update(neighbor, neighbor.distance);  
+        }
+      }
+    }
+  }
+  if(toQueue.notEmpty()){
+    Node node = toQueue.extractMin();
+    if(n.distance > getUpperBound(){
+      queue.clear();
+    } else 
+      if(fromClosed(node) && node + fromDistance(node) < getUpperBound()){
+        setUpperBound(node + fromDistance(node));
+      }
+      for(Node neighbor : getNeighbors(n)){ // incoming edges
+        if(node.distance + getDistanceFromTo(neighbor, node) < neighbor.distance && node.rank < neighbor.rank){ // caution, opposite!
+          neighbor.distance = node.distance + getDistanceFromTo(neighbor, node);
+          fromQueue.update(neighbor, neighbor.distance);  
+        }
       }
     }
   }
