@@ -101,6 +101,12 @@ while(queue.notEmpty()){
   1. Create new shortcut where the original distance is smaller
 1. Count created shortcuts
 
+### Further optimizations
+#### Spatial diversity heuristic
+* Maintain the number of contracted neighbors for each node
+* Add this number to ED (in relation to priority queue)
+    * This should help in minimizing the amount of shortcuts (logarithmic instead of linear) in some extreme cases
+
 ```java
 void contractNode(Node node){
   List<Node> neighbors = getNeighbors(node);
