@@ -91,6 +91,45 @@ while(queue.notEmpty()){
 }
 ```
 
+### Contract node
+1. Obtain node's neighbors
+1. Calculate distances between each two neighbors via given node (from NeighborA to node and from node to NeighborB)
+1. For each neighbor 
+  1. Perform Dijkstra's one-to-all search
+    * Use maximal distance calculated before related to given node as an upper bound 
+  1. Compare distances computed by Dijkstra with distances calculated before
+  1. Create new shortcut where the original distance is smaller
+1. Count created shortcuts
+
+```java
+void contractNode(Node node){
+  List<Node> neighbors = getNeighbors(node);
+  Map<NeighborPair,Distance> neighborPairDistances = calculateMinimalDistanceBetweenNeighborsViaNode(graph, neighbors, node);
+  for(Node neighbor : neighbors){
+    Queue queue = new PriorityQueue<Distance,Node>();
+    queue.add(neighbor, 0);
+    while(queue.notEmpty()){
+      Node n = queue.extractMin();
+      if(n.distance > getUpperBound(neighborPairs, neighbor){
+        break;
+      }
+      for(Node nb : getNeighbors(n)){
+        if(n.distance + getDistanceFromTo(n, nb) < nb.distance){
+          nb.distance = n.distance + getDistanceFromTo(n, nb);
+        }
+      }
+    }
+    for(Node n : neighbors){
+      NeighborPair neighborPair = new NeighborPair(neighbor, n);
+      if(n.distance > neighborPairDistances.get(neighborPair)){
+        addShortcut(neigborPair);
+      }
+    }
+  }
+  return shortcutCounter;
+}
+```
+
 # References
 * R. Geisberger, P. Sanders, D. Schultes, D. Delling. Contraction Hierarchies: Faster and Simpler
 Hierarchical Routing in Road Networks. Universit ̈at Karlsruhe (TH), 76128 Karlsruhe, Germany. http://algo2.iti.kit.edu/schultes/hwy/contract.pdf
