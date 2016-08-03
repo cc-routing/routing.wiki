@@ -81,6 +81,7 @@ u.distance = u.distance + u.estimated_dist (always)
 ### Description
 * Prioritizes significant nodes over insignificant
 * Computes over simplified graph via bidirectional Dijkstra algorithm
+* Brief description of the principles follow, for more detailed information see [page](https://github.com/blahami2/routing/wiki/Contraction-Hierarchies) dedicated only to CH algorithm
 
 ### Preprocessing
 #### Contract all nodes until the graph is empty
