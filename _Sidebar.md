@@ -16,6 +16,7 @@
     * [Introduction](https://github.com/blahami2/routing/wiki/Contraction-Hierarchies#introduction)
     * [Preprocessing](https://github.com/blahami2/routing/wiki/Contraction-Hierarchies#preprocessing)
     * [Query](https://github.com/blahami2/routing/wiki/Contraction-Hierarchies#query)
+    * [Turn-tables](https://github.com/blahami2/routing/wiki/Contraction-Hierarchies#turn-tables)
     * [References](https://github.com/blahami2/routing/wiki/Contraction-Hierarchies#references)
 * [OSM](https://github.com/blahami2/routing/wiki/OSM)
     * [Data format](https://github.com/blahami2/routing/wiki/OSM#data-format)
