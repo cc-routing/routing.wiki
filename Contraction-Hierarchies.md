@@ -20,6 +20,57 @@
 * ED is calculated as follows: ED = node_degree - number_of_shortcuts
     * node_degree is the amount of edges connected to the node
     * number_of_shortcuts is the amount of shortcuts that has to be created, should the node be removed
+* Priority queue should be used, where ED is the value and node is the element
+```java
+Queue queue = new PriorityQueue<Integer,Node>();
+for(Node node : nodes){
+  int numberOfShortcuts = calculateShortcuts(node);
+  int nodeDegree = getNodeDegree(node);
+  int ed = nodeDegree - numberOfShortcuts;  
+  queue.enqueue(node, ed);
+}
+```
+### Calculate number of shortcuts
+1. Obtain node's neighbors
+1. Calculate distances between each two neighbors via given node (from NeighborA to node and from node to NeighborB)
+1. For each neighbor 
+  1. Perform Dijkstra's one-to-all search
+    * Use maximal distance calculated before related to given node as an upper bound 
+  1. Compare distances computed by Dijkstra with distances calculated before
+  1. Create new shortcut where the original distance is smaller
+    * Remove shortcuts after finishing the function, they must not influence the rest of the process, they only serve to see what would happen, should the node be contracted now
+1. Count created shortcuts
+
+```java
+int calculateShortcuts(Node node){
+  int shortcutCounter = 0;
+  List<Node> neighbors = getNeighbors(node);
+  Map<NeighborPair,Distance> neighborPairDistances = calculateMinimalDistanceBetweenNeighborsViaNode(graph, neighbors, node);
+  for(Node neighbor : neighbors){
+    Queue queue = new PriorityQueue<Distance,Node>();
+    queue.enqueue(neighbor, 0);
+    while(queue.notEmpty()){
+      Node n = queue.dequeue();
+      if(n.distance > getUpperBound(neighborPairs, neighbor){
+        break;
+      }
+      for(Node nb : getNeighbors(n)){
+        if(n.distance + getDistanceFromTo(n, nb) < nb.distance){
+          nb.distance = n.distance + getDistanceFromTo(n, nb);
+        }
+      }
+    }
+    for(Node n : neighbors){
+      NeighborPair neighborPair = new NeighborPair(neighbor, n);
+      if(n.distance > neighborPairDistances.get(neighborPair)){
+        shortcutCounter++;
+        addTemporaryShortcut(neigborPair);
+      }
+    }
+  }
+  return shortcutCounter;
+}
+```
 
 # References
 * R. Geisberger, P. Sanders, D. Schultes, D. Delling. Contraction Hierarchies: Faster and Simpler
