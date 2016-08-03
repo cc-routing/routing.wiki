@@ -27,7 +27,7 @@ for(Node node : nodes){
   int numberOfShortcuts = calculateShortcuts(node);
   int nodeDegree = getNodeDegree(node);
   int ed = nodeDegree - numberOfShortcuts;  
-  queue.enqueue(node, ed);
+  queue.add(node, ed);
 }
 ```
 ### Calculate number of shortcuts
@@ -48,9 +48,9 @@ int calculateShortcuts(Node node){
   Map<NeighborPair,Distance> neighborPairDistances = calculateMinimalDistanceBetweenNeighborsViaNode(graph, neighbors, node);
   for(Node neighbor : neighbors){
     Queue queue = new PriorityQueue<Distance,Node>();
-    queue.enqueue(neighbor, 0);
+    queue.add(neighbor, 0);
     while(queue.notEmpty()){
-      Node n = queue.dequeue();
+      Node n = queue.extractMin();
       if(n.distance > getUpperBound(neighborPairs, neighbor){
         break;
       }
@@ -76,8 +76,19 @@ int calculateShortcuts(Node node){
 1. One by one, take each node from the queue and contract it
 1. After contracting a node, update its neighbors' EDs
     * There are multiple options for ED maintenance, see [here](https://github.com/blahami2/routing/wiki/Algorithms#heuristics-for-ed-maintenance)
+* Caution! Do not forget to mark contracted nodes as inactive, do not update them again.
 
 ```java
+while(queue.notEmpty()){
+  Node node = queue.extractMin();
+  contractNode(node);
+  for(Node neighbor : getNeighbors(node)){
+    int numberOfShortcuts = calculateShortcuts(neighbor );
+    int nodeDegree = getNodeDegree(neighbor );
+    int ed = nodeDegree - numberOfShortcuts;
+    queue.update(node, ed);  
+  }
+}
 ```
 
 # References
