@@ -233,7 +233,51 @@ Node addLast(Route route, Node node, Edge edge){
 ## Preprocessing
 ### Loops
 #### Issue description
+* Cannot turn via loop - node with the small rank inside the loop is unreachable from the outside
+
+![CH, turn-tables and turning loops](https://github.com/blahami2/routing/blob/images/images/contraction_hierarchies/CH_TT_loops.png)
+
 #### Possible solution
+* For each turn-restriction find the shortest path from the incoming edge to the outgoing (restricted)
+* Create a shortcut for this path (recursively join every two edges)
+* Perform before the ordering phase
+
+#### Disadvantages
+* Creates a lot more shortcuts (a LOT)
+* These newly created shortcuts should hold information about the restrictions as well
+    * Can multiply restrictions as well (depends on the implementation)
+
+### Ranks
+#### Issue description
+* No shortcut gets created (as shown on the picture)
+* There is no way to go via node with rank 2 (which is the correct way) because of its low rank
+
+![CH, turn-tables and ranks](https://github.com/blahami2/routing/blob/images/images/contraction_hierarchies/CH_TT_ranks.png)
+
+#### Possible solution
+* Modify node contraction/shortcut calculation as follows
+* Mark every witness path containing a relevant turn-restriction as invalid
+    * witness path is a path found by Dijkstra's algorithm during preprocessing, which is shorter than a possible shortcut (see preprocessing - contract node)
+
+#### Disadvantages
+* Creates a lot more shortcuts (a LOT)
+* These newly created shortcuts should hold information about the restrictions as well
+    * Can multiply restrictions as well (depends on the implementation)
+
+### U-turns
+#### Description
+* Depending on the implementation, there may be two ways of making u-turns forbidden (there may be more, unknown to me at the moment)
+    * Create turn-restriction
+        * A lot more turn-restrictions and a lot more shortcuts (based on the previous issues)
+    * Ban at runtime
+* Banning at runtime brings the issue if recognizing that the outgoing edge is in fact the same as incoming edge
+    * Shortcut does not hold information about the actual edges, it is recursively defined
+
+#### Possible solution
+1. Unpack shortcut and check the edges every time it is checked
+    * Very time-consuming
+1. Save information about the first and the last edge to each shortcut
+    * Slightly more memory-consuming
 
 # References
 * R. Geisberger, P. Sanders, D. Schultes, D. Delling. Contraction Hierarchies: Faster and Simpler
