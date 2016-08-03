@@ -21,3 +21,9 @@
     * [Distance](https://github.com/blahami2/routing/wiki/Geography#distance)
     * [GPS](https://github.com/blahami2/routing/wiki/Geography#gps)
     * [References](https://github.com/blahami2/routing/wiki/Geography#references)
+* [Contraction Hierarchies - detailed](https://github.com/blahami2/routing/wiki/Contraction-Hierarchies)
+    * [Introduction](https://github.com/blahami2/routing/wiki/Contraction-Hierarchies#introduction)
+    * [Preprocessing](https://github.com/blahami2/routing/wiki/Contraction-Hierarchies#preprocessing)
+    * [Query](https://github.com/blahami2/routing/wiki/Contraction-Hierarchies#query)
+    * [References](https://github.com/blahami2/routing/wiki/Contraction-Hierarchies#references)
+   
