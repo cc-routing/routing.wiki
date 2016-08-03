@@ -126,7 +126,6 @@ void contractNode(Node node){
       }
     }
   }
-  return shortcutCounter;
 }
 ```
 
