@@ -76,7 +76,7 @@ int calculateShortcuts(Node node){
 1. One by one, take each node from the queue and contract it
 1. After contracting a node, update its neighbors' EDs
     * There are multiple options for ED maintenance, see [here](https://github.com/blahami2/routing/wiki/Algorithms#heuristics-for-ed-maintenance)
-* Caution! Do not forget to mark contracted nodes as inactive, do not update them again.
+    * **Caution!** Do not forget to mark contracted nodes as inactive, do not update them again.
 
 ```java
 while(queue.notEmpty()){
