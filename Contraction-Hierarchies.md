@@ -72,6 +72,14 @@ int calculateShortcuts(Node node){
 }
 ```
 
+## Contracting
+1. One by one, take each node from the queue and contract it
+1. After contracting a node, update its neighbors' EDs
+    * There are multiple options for ED maintenance, see [here](https://github.com/blahami2/routing/wiki/Algorithms#heuristics-for-ed-maintenance)
+
+```java
+```
+
 # References
 * R. Geisberger, P. Sanders, D. Schultes, D. Delling. Contraction Hierarchies: Faster and Simpler
 Hierarchical Routing in Road Networks. Universit ̈at Karlsruhe (TH), 76128 Karlsruhe, Germany. http://algo2.iti.kit.edu/schultes/hwy/contract.pdf
