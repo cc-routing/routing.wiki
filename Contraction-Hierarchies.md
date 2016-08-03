@@ -279,6 +279,12 @@ Node addLast(Route route, Node node, Edge edge){
 1. Save information about the first and the last edge to each shortcut
     * Slightly more memory-consuming
 
+## Conclusion
+* Contraction Hierarchies algorithm is not very pleasant to use with turn-tables
+* It brings a lot more issues, making the implementation a lot more complex and the result is not very great
+* For example, for Czech Republic, it double the amount of shortcuts (in comparison to expanded graph) and it created 3500000 new turn-restrictions (based on shortcuts). The query then takes 1000x more time
+* Certain notes over the internet claim much better results, but still much worse than for expanded graph
+
 # References
 * R. Geisberger, P. Sanders, D. Schultes, D. Delling. Contraction Hierarchies: Faster and Simpler
 Hierarchical Routing in Road Networks. Universit ̈at Karlsruhe (TH), 76128 Karlsruhe, Germany. http://algo2.iti.kit.edu/schultes/hwy/contract.pdf
