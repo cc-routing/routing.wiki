@@ -231,21 +231,6 @@ Node addLast(Route route, Node node, Edge edge){
 
 # Turn-tables
 ## Preprocessing
-### Loops
-#### Issue description
-* Cannot turn via loop - node with the small rank inside the loop is unreachable from the outside
-
-![CH, turn-tables and turning loops](https://github.com/blahami2/routing/blob/images/images/contraction_hierarchies/CH_TT_loops.png)
-
-#### Possible solution
-* For each turn-restriction find the shortest path from the incoming edge to the outgoing (restricted)
-* Create a shortcut for this path (recursively join every two edges)
-* Perform before the ordering phase
-
-#### Disadvantages
-* Creates a lot more shortcuts (a LOT)
-* These newly created shortcuts should hold information about the restrictions as well
-    * Can multiply restrictions as well (depends on the implementation)
 
 ### Ranks
 #### Issue description
@@ -258,6 +243,22 @@ Node addLast(Route route, Node node, Edge edge){
 * Modify node contraction/shortcut calculation as follows
 * Mark every witness path containing a relevant turn-restriction as invalid
     * witness path is a path found by Dijkstra's algorithm during preprocessing, which is shorter than a possible shortcut (see preprocessing - contract node)
+
+#### Disadvantages
+* Creates a lot more shortcuts (a LOT)
+* These newly created shortcuts should hold information about the restrictions as well
+    * Can multiply restrictions as well (depends on the implementation)
+
+### Loops
+#### Issue description
+* Cannot turn via loop - node with the small rank inside the loop is unreachable from the outside
+
+![CH, turn-tables and turning loops](https://github.com/blahami2/routing/blob/images/images/contraction_hierarchies/CH_TT_loops.png)
+
+#### Possible solution
+* For each turn-restriction find the shortest path from the incoming edge to the outgoing (restricted)
+* Create a shortcut for this path (recursively join every two edges)
+* Perform before the ordering phase
 
 #### Disadvantages
 * Creates a lot more shortcuts (a LOT)
