@@ -238,6 +238,21 @@ u.distance = u.distance + u.estimated_dist (always)
 * When downloading a state, add a shortcut if and only if it is tagged only by this state
 * When downloading another state, add also shortcut if it passes only through this state and the states already downloaded
 
+# Common routing-related issues
+
+## Routing from edge instead of node
+
+### Description
+* In real world scenarios it is usually necessary to start from an edge (or a set of nodes) instead of a single crossroad (for example due to turn-restrictions or something)
+
+### Solution
+* (Edge) for starting point, take target node of the edge, for ending point, take source node of the edge
+* (Edge) for two-way edges (not one-way) you can decide to take both ends (nodes)
+* Calculate necessary distances to the nodes (for example distance from clicked coordinates)
+* Add nodes into the priority queue with the calculated distances
+* When checking whether the final node was found, compare the current note with all the ending nodes (simply map/set.contains), take the additional distance and create an upper bound
+* End algorithm when upper bound is lower than current distance
+
 # References
 1. https://ad-wiki.informatik.uni-freiburg.de/teaching/EfficientRoutePlanningSS2012 
 1. P. Sanders, D. Schultes, Ch. Vetter. Mobile Route Planning. Universit ̈at Karlsruhe (TH), 76128 Karlsruhe, Germany. http://algo2.iti.kit.edu/schultes/hwy/mobileSubmit2.pdf
