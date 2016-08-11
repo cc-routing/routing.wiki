@@ -253,6 +253,17 @@ u.distance = u.distance + u.estimated_dist (always)
 * When checking whether the final node was found, compare the current note with all the ending nodes (simply map/set.contains), take the additional distance and create an upper bound
 * End algorithm when upper bound is lower than current distance
 
+## Routing between two points on the same edge
+
+### Description
+* Two points on the same edge do not necessarily mean that the edge is the best possible route
+* Routing must be performed
+* But mapping (see above) of source/target nodes might result in ignoring the route via edge
+
+### Solution
+* Use distance of the nodes on the edge as an upper bound
+* Consider it a special case when creating route
+
 # References
 1. https://ad-wiki.informatik.uni-freiburg.de/teaching/EfficientRoutePlanningSS2012 
 1. P. Sanders, D. Schultes, Ch. Vetter. Mobile Route Planning. Universit ̈at Karlsruhe (TH), 76128 Karlsruhe, Germany. http://algo2.iti.kit.edu/schultes/hwy/mobileSubmit2.pdf
