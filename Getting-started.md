@@ -22,3 +22,12 @@ _For detailed installation tutorials, see [tutorials](https://github.com/blahami
 1. In the `RoutingParser`, edit `postgresql.properties` and `spatialite.properties` as necessary
 1. Run the `parse_to_sqlite.bat` script or its bash equivalent and await completion
 1. The newly created sqlite file is now filled with the routing data
+1. Choose
+    * Do it yourself
+        1. Build the library (available at https://github.com/blahami2/routing)
+        1. Wrap the library (see example at https://github.com/blahami2/routing-cmd)
+    * Use existing code
+        1. Build the library (available at https://github.com/blahami2/routing)
+        1. Edit, build and run the application (download at https://github.com/blahami2/routing-cmd)
+    * Use existing application
+        1. Run the application (download at https://github.com/blahami2/routing-cmd/tree/master/target)
