@@ -31,4 +31,4 @@
         1. Run the application (download at https://github.com/blahami2/routing-cmd/tree/master/target)
 
 
-_For detailed installation tutorials, see [tutorials](https://github.com/blahami2/routing/wiki/Tutorials)_
+<!--- _For detailed installation tutorials, see [tutorials](https://github.com/blahami2/routing/wiki/Tutorials)_ --> 
