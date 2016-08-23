@@ -11,8 +11,6 @@
 * [SQLite parser](https://github.com/blahami2/routing-parser)
 * [Command line interface](https://github.com/blahami2/routing-cmd) or [web interface](https://github.com/blahami2/routing-web)
 
-_For detailed installation tutorials, see [tutorials](https://github.com/blahami2/routing/wiki/Tutorials)_
-
 # Process
 ## Map data
 1. Download the map file [here](http://extract.bbbike.org/)
@@ -31,3 +29,6 @@ _For detailed installation tutorials, see [tutorials](https://github.com/blahami
         1. Edit, build and run the application (download at https://github.com/blahami2/routing-cmd)
     * Use existing application
         1. Run the application (download at https://github.com/blahami2/routing-cmd/tree/master/target)
+
+
+_For detailed installation tutorials, see [tutorials](https://github.com/blahami2/routing/wiki/Tutorials)_
