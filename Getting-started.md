@@ -13,7 +13,7 @@
 
 # Process
 ## Map data
-1. Download the map file [here](http://extract.bbbike.org/)
+1. Download the map file [here (rectangular areas)](http://extract.bbbike.org/) or [here (countries)](https://download.geofabrik.de)
 1. Install the PostgreSQL database with the PostGIS extension
 1. Edit `runner.bat` script, change to actual data (line #6 to #14), edit for bash if necessary
 1. Run `runner.bat` and await completion
